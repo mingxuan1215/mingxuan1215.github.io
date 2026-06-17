@@ -368,8 +368,7 @@ h1 {
 }
 
 .section-heading h2,
-.contact-copy h2,
-.orbit-title h2 {
+.contact-copy h2 {
   font-size: clamp(2.4rem, 6vw, 5.5rem);
   line-height: 0.98;
   letter-spacing: 0;
@@ -479,72 +478,6 @@ h1 {
   font-weight: 850;
 }
 
-.interests {
-  width: 100%;
-  padding-inline: 18px;
-}
-
-.orbital-wrap {
-  display: grid;
-  min-height: 560px;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: 28px;
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  padding: 64px max(18px, calc((100vw - 1160px) / 2));
-  background: var(--bg-strong);
-}
-
-.orbit {
-  position: relative;
-  aspect-ratio: 1;
-  width: min(520px, 100%);
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(0, 113, 227, 0.22) 0 2px, transparent 3px),
-    radial-gradient(circle at 50% 50%, rgba(245, 99, 0, 0.16), transparent 32%);
-  background-size: 26px 26px, auto;
-}
-
-.orbit::before,
-.orbit::after {
-  content: "";
-  position: absolute;
-  inset: 18%;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-}
-
-.orbit::after {
-  inset: 34%;
-}
-
-.orbit span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  min-width: 98px;
-  min-height: 42px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 12px;
-  background: var(--panel-strong);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
-  transform: rotate(calc(var(--i) * 60deg)) translateX(210px) rotate(calc(var(--i) * -60deg));
-  white-space: nowrap;
-}
-
-.orbit-text {
-  display: block;
-  transform-origin: center;
-  will-change: transform;
-}
-
 .contact {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -603,8 +536,7 @@ h1 {
   }
 
   .hero,
-  .contact,
-  .orbital-wrap {
+  .contact {
     grid-template-columns: 1fr;
   }
 
@@ -622,9 +554,6 @@ h1 {
     grid-column: span 2;
   }
 
-  .orbit span {
-    transform: rotate(calc(var(--i) * 60deg)) translateX(36vw) rotate(calc(var(--i) * -60deg));
-  }
 }
 
 @media (max-width: 620px) {
@@ -681,17 +610,4 @@ h1 {
     grid-column: auto;
   }
 
-  .orbital-wrap {
-    min-height: 680px;
-  }
-
-  .orbit {
-    width: min(340px, 100%);
-  }
-
-  .orbit span {
-    min-width: 78px;
-    font-size: 0.82rem;
-    transform: rotate(calc(var(--i) * 60deg)) translateX(136px) rotate(calc(var(--i) * -60deg));
-  }
 }

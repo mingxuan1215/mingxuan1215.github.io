@@ -33,14 +33,6 @@ const translations = {
     itemTwoBody: "替新創團隊設計即時營運儀表板，把冷冰冰的數字轉譯成可行動的節奏。",
     itemThreeTitle: "Signal Garden",
     itemThreeBody: "開發聲音互動網頁，使用者的語音會長成一座會發光的資料花園。",
-    interestEyebrow: "興趣雷達",
-    interestTitle: "白天做設計，晚上追光。",
-    interestOne: "攝影",
-    interestTwo: "合成器",
-    interestThree: "登山",
-    interestFour: "科幻小說",
-    interestFive: "字體設計",
-    interestSix: "城市散步",
     contactEyebrow: "聯絡我",
     contactTitle: "有一個想發光的點子嗎？",
     contactBody: "歡迎寄信、私訊，或傳一段奇怪但真誠的靈感描述。",
@@ -80,14 +72,6 @@ const translations = {
     itemTwoBody: "Designed a real-time operations dashboard that translated cold numbers into actionable rhythm.",
     itemThreeTitle: "Signal Garden",
     itemThreeBody: "Built a voice-reactive website where each spoken line grows into a luminous data garden.",
-    interestEyebrow: "Interest Radar",
-    interestTitle: "Design by day. Chase light by night.",
-    interestOne: "Photography",
-    interestTwo: "Synths",
-    interestThree: "Hiking",
-    interestFour: "Sci-Fi",
-    interestFive: "Typography",
-    interestSix: "City Walks",
     contactEyebrow: "Contact",
     contactTitle: "Got an idea that wants to glow?",
     contactBody: "Send an email, a DM, or a strange but sincere spark of inspiration.",
@@ -105,12 +89,7 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const key = node.dataset.i18n;
-    const orbitText = node.querySelector(".orbit-text");
-    if (orbitText) {
-      orbitText.textContent = translations[lang][key];
-    } else {
-      node.textContent = translations[lang][key];
-    }
+    node.textContent = translations[lang][key];
   });
   langToggle.textContent = lang === "zh" ? "EN" : "中";
   localStorage.setItem("evelyn-lang", lang);
@@ -137,15 +116,6 @@ langToggle.addEventListener("click", () => {
 themeToggle.addEventListener("click", () => {
   const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
   applyTheme(nextTheme);
-});
-
-document.querySelectorAll(".orbit span").forEach((label) => {
-  const text = label.textContent;
-  label.textContent = "";
-  const textNode = document.createElement("span");
-  textNode.className = "orbit-text";
-  textNode.textContent = text;
-  label.appendChild(textNode);
 });
 
 applyLanguage(localStorage.getItem("evelyn-lang") || "zh");
@@ -307,19 +277,6 @@ function initGsap() {
     repeat: -1,
     ease: "none"
   });
-  gsap.to(".orbit", {
-    rotate: 360,
-    duration: 34,
-    repeat: -1,
-    ease: "none"
-  });
-  gsap.to(".orbit-text", {
-    rotate: -360,
-    duration: 34,
-    repeat: -1,
-    ease: "none"
-  });
-
   gsap.utils.toArray(".glass-panel, .timeline-item, .contact-card").forEach((card) => {
     gsap.from(card, {
       scrollTrigger: {
